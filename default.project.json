@@ -4,7 +4,9 @@
     "$className": "DataModel",
 
     "ReplicatedStorage": {
-      "$path": "src/shared",
+      "Data":{
+        "$path": "src/Data"
+      },
       "Functions": {
         "$path": "src/Functions"
       }

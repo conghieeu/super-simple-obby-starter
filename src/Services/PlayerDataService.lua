@@ -4,7 +4,7 @@ local RunService = game:GetService("RunService") -- Dịch vụ người chơi, 
 local ServerScriptService = game:GetService("ServerScriptService") -- Dịch vụ người chơi
 
 local ProfileService = require(ServerScriptService.Libs.ProfileService) -- Thư viện ProfileService để quản lý dữ liệu người chơi
-local DataTemplate = require(ReplicatedStorage.PlayerData) -- Mẫu dữ liệu người chơi
+local DataTemplate = require(ReplicatedStorage.Data.PlayerData) -- Mẫu dữ liệu người chơi
 local UpdateState = require(ReplicatedStorage.Functions.UpdateState) -- Mô-đun để cập nhật trạng thái người chơi
 
 export type UpdateStateAction = UpdateState.UpdateStateAction -- Kiểu dữ liệu cho hành động cập nhật trạng thái người chơi
@@ -58,7 +58,7 @@ function Shared.UpdateState(player: Player, action: UpdateState.UpdateStateActio
 	end
 
 	-- Kiểm tra xem profile có dữ liệu không
-	UpdateState.UpdateProfile(profile.Data, action)
+	UpdateState(profile.Data, action)
 end
 
 -- Lấy trạng thái của người chơi từ profile
@@ -120,7 +120,7 @@ function Local.CreateProfile(player: Player)
 
 	Profiles[player] = profile -- Lưu profile vào danh sách Profiles
 	Local.CreateLeaderstats(player) -- Tạo Leaderstats cho người chơi
-	Shared.ProfileLoaded:Fire(profile.Data) -- Kích hoạt sự kiện ProfileLoaded với dữ liệu profile
+	Shared.ProfileLoaded:Fire(player, profile.Data) -- Kích hoạt sự kiện ProfileLoaded với player và dữ liệu profile
 end
 
 -- Xóa profile của người chơi

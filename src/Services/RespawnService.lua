@@ -11,7 +11,7 @@ function Shared.OnStart()
 	print("Respawn Service Initialized")
 
 	-- Kết nối sự kiện PlayerAdded để xử lý khi người chơi mới tham gia
-	PlayerDataService.ProfileLoaded.Event:Connect(function(player: Player) 
+	PlayerDataService.ProfileLoaded.Event:Connect(function(player: Player, profileData) 
 		Shared.RespawnPlayer(player)
 
 		player.CharacterAdded:Connect(function()

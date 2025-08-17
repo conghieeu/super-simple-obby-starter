@@ -1,7 +1,7 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local PlayerData = require(ReplicatedStorage.PlayerData) -- Mẫu dữ liệu người chơi
+local PlayerData = require(ReplicatedStorage.Data.PlayerData) -- Mẫu dữ liệu người chơi
 
 export type UpdateStateAction = 
     {
